@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriefReady | Smart Project Brief Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Brief<span>Ready</span></div>
+    <div class="tagline">From vague ideas to clear project briefs</div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="label">SMART REQUIREMENT ANALYSER</span>
+        <h1>Turn Unclear Requests Into <span>Clear Project Briefs</span></h1>
+        <p>Paste your client's project request. BriefReady will identify
+        confirmed requirements, unclear details and missing information.</p>
+    </section>
+
+    <section class="input-card">
+        <h2>Enter Your Project Request</h2>
+        <textarea id="projectRequest"
+        placeholder="Example: I need a modern shopping website with product pages. Complete it quickly."></textarea>
+
+        <button id="analyzeBtn" onclick="analyseRequest()">
+            Analyse Request →
+        </button>
+
+        <p id="errorMessage"></p>
+    </section>
+
+    <section id="results" class="results hidden">
+
+        <h2>Project Analysis Results</h2>
+
+        <div class="result-grid">
+            <div class="result-card confirmed">
+                <h3>✓ Confirmed</h3>
+                <ul id="confirmedList"></ul>
+            </div>
+
+            <div class="result-card unclear">
+                <h3>! Unclear</h3>
+                <ul id="unclearList"></ul>
+            </div>
+
+            <div class="result-card missing">
+                <h3>? Missing</h3>
+                <ul id="missingList"></ul>
+            </div>
+        </div>
+
+        <div class="output-card">
+            <h2>Questions for the Client</h2>
+            <ul id="questionsList"></ul>
+        </div>
+
+        <div class="output-card">
+            <h2>Generated Project Brief</h2>
+            <textarea id="briefOutput" rows="12"></textarea>
+
+            <button onclick="copyBrief()">Copy Project Brief</button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>BriefReady © 2026 | Built by K Hacks</p>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
